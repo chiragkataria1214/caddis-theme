@@ -3,7 +3,7 @@
   Renders the full-width hero banner on the homepage.
 {% endcomment %}
 
-<section class="hero-section" id="hero-{{ section.id }}">
+<section class="hero-section" id="hero-{{ section.id }}" style="background-color: {{ section.settings.background_color }};">
   <div class="hero-section__inner">
     {% if section.settings.heading != blank %}
       <h1 class="hero-section__heading">{{ section.settings.heading }}</h1>
@@ -60,6 +60,12 @@
       "type": "url",
       "id": "cta_url",
       "label": "Button URL"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#F5F5F5"
     },
     {
       "type": "image_picker",
